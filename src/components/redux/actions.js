@@ -4,3 +4,10 @@ export const addTodo = (data) => {
     payload: data,
   };
 };
+
+export const searchFilterChange = (text) => {
+  return {
+    type: "filter/searchFilterChange",
+    payload: text,
+  };
+};
