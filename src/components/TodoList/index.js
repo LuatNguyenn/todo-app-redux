@@ -1,7 +1,7 @@
 import { Col, Row, Input, Button, Select, Tag } from "antd";
 import Todo from "../Todo";
 import { useDispatch, useSelector } from "react-redux";
-import { addTodo } from "../redux/actions";
+import { addTodo, priorityFilterChange } from "../redux/actions";
 import { v4 as uuidv4 } from "uuid";
 import { useState } from "react";
 import { todoRemainingSelector } from "../redux/selector";
@@ -13,7 +13,13 @@ export default function TodoList() {
   const dispatch = useDispatch();
   const todoList = useSelector(todoRemainingSelector); //get todoList from redux store
   // const searchText = useSelector(searchTextSelector); //get search text from redux store
-
+  console.table(
+    todoList.map((todo) => ({
+      name: todo.name,
+      completed: todo.completed,
+      priority: todo.priority,
+    })),
+  );
   const handleAddButtonClick = () => {
     //dispatch action to add todo
     dispatch(
@@ -34,18 +40,19 @@ export default function TodoList() {
     setTodoPriority(value);
   };
 
-  console.log("🚀 ~ TodoList ~ todoList:", todoList)
   return (
     <Row style={{ height: "calc(100% - 40px)" }}>
       <Col span={24} style={{ height: "calc(100% - 40px)", overflowY: "auto" }}>
-        {todoList.map((todo) => (
-          <Todo
-            key={todo.id}
-            name={todo.name}
-            priority={todo.priority}
-            completed={todo.completed}
-          />
-        ))}
+        {todoList.map((todo) => {
+          return (
+            <Todo
+              key={todo.id}
+              name={todo.name}
+              priority={todo.priority}
+              completed={todo.completed}
+            />
+          );
+        })}
       </Col>
 
       <Col span={24}>
@@ -56,7 +63,6 @@ export default function TodoList() {
             value={todoName}
           />
           <Select
-            defaultValue="Medium"
             onChange={(value) => handlePriorityChange(value)}
             value={todoPriority}
           >

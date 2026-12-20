@@ -1,18 +1,28 @@
 const initState = {
-  filters: {
-    search: "",
-    status: "All",
-    priority: [],
-  },
+  search: "",
+  status: "All",
+  priorities: [],
 };
 const filtersReducer = (state = initState, action) => {
-  console.log("filtersReducer", state, action);
   switch (action.type) {
     case "filter/searchFilterChange":
       return {
-        ...state.filters,
+        ...state,
         search: action.payload,
       };
+
+    case "filter/statusFilterChange":
+      return {
+        ...state,
+        status: action.payload,
+      };
+
+    case "filter/priorityFilterChange":
+      return {
+        ...state,
+        priorities: action.payload,
+      };
+
     default:
       return state;
   }

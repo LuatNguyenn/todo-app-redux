@@ -12,6 +12,7 @@ import todoReducer from "../Todo/TodoSlice";
 const rootReducer = combineReducers({
   filters: filtersReducer,
   todoList: todoReducer,
+  
 });
 
 export default rootReducer;
