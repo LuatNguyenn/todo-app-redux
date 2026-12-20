@@ -4,13 +4,14 @@ import { useDispatch, useSelector } from "react-redux";
 import { addTodo } from "../redux/actions";
 import { v4 as uuidv4 } from "uuid";
 import { useState } from "react";
+import { todoListSelector } from "../redux/selector";
 
 export default function TodoList() {
   const [todoName, setTodoName] = useState("");
   const [todoPriority, setTodoPriority] = useState("Medium");
 
   const dispatch = useDispatch();
-  const todoList = useSelector((state) => state.todoList); //get todoList from redux store
+  const todoList = useSelector(todoListSelector); //get todoList from redux store
   console.log("🚀 ~ TodoList ~ todoList:", todoList);
 
   const handleAddButtonClick = () => {
