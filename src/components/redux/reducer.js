@@ -4,7 +4,7 @@ const initState = {
     status: "All",
     priority: [],
   },
-  totoList: [
+  todoList: [
     {
       id: 1,
       name: "Learn React",
@@ -26,14 +26,12 @@ const initState = {
   ],
 };
 const rootReducer = (state = initState, action) => {
+  console.log("rootReducer", state, action);
   switch (action.type) {
     case "todoList/addTodo":
       return {
         ...state,
-        todoList: [
-          ...state.todoList,
-          { id: 5, name: "Learn Redux1", priority: "Low", completed: false },
-        ],
+        todoList: [...state.todoList, action.payload],
       };
     default:
       return state;
