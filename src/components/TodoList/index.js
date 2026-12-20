@@ -4,16 +4,15 @@ import { useDispatch, useSelector } from "react-redux";
 import { addTodo } from "../redux/actions";
 import { v4 as uuidv4 } from "uuid";
 import { useState } from "react";
-import { searchTextSelector, todoListSelector } from "../redux/selector";
+import { todoRemainingSelector } from "../redux/selector";
 
 export default function TodoList() {
   const [todoName, setTodoName] = useState("");
   const [todoPriority, setTodoPriority] = useState("Medium");
 
   const dispatch = useDispatch();
-  const todoList = useSelector(todoListSelector); //get todoList from redux store
-  const searchText = useSelector(searchTextSelector); //get search text from redux store
-  console.log("🚀 ~ TodoList ~ searchText:", searchText)
+  const todoList = useSelector(todoRemainingSelector); //get todoList from redux store
+  // const searchText = useSelector(searchTextSelector); //get search text from redux store
 
   const handleAddButtonClick = () => {
     //dispatch action to add todo
@@ -25,7 +24,7 @@ export default function TodoList() {
         completed: false,
       }),
     );
-    setTodoName('');
+    setTodoName("");
     setTodoPriority("Medium");
   };
   const handleInputChange = (e) => {
