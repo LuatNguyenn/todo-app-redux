@@ -12,7 +12,6 @@ export default function TodoList() {
 
   const dispatch = useDispatch();
   const todoList = useSelector(todoListSelector); //get todoList from redux store
-  console.log("🚀 ~ TodoList ~ todoList:", todoList);
 
   const handleAddButtonClick = () => {
     //dispatch action to add todo
@@ -24,6 +23,8 @@ export default function TodoList() {
         completed: false,
       }),
     );
+    setTodoName('');
+    setTodoPriority("Medium");
   };
   const handleInputChange = (e) => {
     setTodoName(e.target.value);
@@ -35,9 +36,6 @@ export default function TodoList() {
   return (
     <Row style={{ height: "calc(100% - 40px)" }}>
       <Col span={24} style={{ height: "calc(100% - 40px)", overflowY: "auto" }}>
-        {/* <Todo name="Learn React" priority="High" />
-        <Todo name="Learn Redux" priority="Medium" />
-        <Todo name="Learn JavaScript" priority="Low" /> */}
         {todoList.map((todo) => (
           <Todo
             key={todo.id}
@@ -53,10 +51,12 @@ export default function TodoList() {
           <Input
             placeholder="Enter todo..."
             onChange={(e) => handleInputChange(e)}
+            value={todoName}
           />
           <Select
             defaultValue="Medium"
             onChange={(value) => handlePriorityChange(value)}
+            value={todoPriority}
           >
             <Select.Option value="High" label="High">
               <Tag color="red">High</Tag>
