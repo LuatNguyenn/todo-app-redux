@@ -1,16 +1,7 @@
 import { createSelector } from "reselect";
-// export const todoListSelector = (state) => {
-//   const searchText = state.filters.search.toLowerCase();
-//   if (searchText) {
-//     return state.todoList.filter((todo) =>
-//       todo.name.toLowerCase().includes(searchText),
-//     );
-//   }
-//   return state.todoList;
-// };
 
-export const searchTextSelector = (state) => state.filters.search;
-export const todoListSelector = (state) => state.todoList;
+export const searchTextSelector = (state) => state.filters.search ?? "";
+export const todoListSelector = (state) => state.todoList ?? [];
 
 // selector phu thuoc
 export const todoRemainingSelector = createSelector(
@@ -26,3 +17,12 @@ export const todoRemainingSelector = createSelector(
     return todoList;
   },
 );
+// export const todoListSelector = (state) => {
+//   const searchText = state.filters.search.toLowerCase();
+//   if (searchText) {
+//     return state.todoList.filter((todo) =>
+//       todo.name.toLowerCase().includes(searchText),
+//     );
+//   }
+//   return state.todoList;
+// };

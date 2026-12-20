@@ -34,6 +34,7 @@ export default function TodoList() {
     setTodoPriority(value);
   };
 
+  console.log("🚀 ~ TodoList ~ todoList:", todoList)
   return (
     <Row style={{ height: "calc(100% - 40px)" }}>
       <Col span={24} style={{ height: "calc(100% - 40px)", overflowY: "auto" }}>
