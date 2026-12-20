@@ -5,7 +5,7 @@ import { addTodo, priorityFilterChange } from "../redux/actions";
 import { v4 as uuidv4 } from "uuid";
 import { useState } from "react";
 import { todoRemainingSelector } from "../redux/selector";
-
+import TodoSlice from "../Todo/todoSlice";
 export default function TodoList() {
   const [todoName, setTodoName] = useState("");
   const [todoPriority, setTodoPriority] = useState("Medium");
@@ -23,7 +23,7 @@ export default function TodoList() {
   const handleAddButtonClick = () => {
     //dispatch action to add todo
     dispatch(
-      addTodo({
+      TodoSlice.actions.addTodo({
         id: uuidv4(),
         name: todoName,
         priority: todoPriority,

@@ -1,6 +1,6 @@
 import { combineReducers } from "redux";
-import filtersReducer from "../Filters/FiltersSlice";
-import todoReducer from "../Todo/TodoSlice";
+import filtersReducer from "./../Filters/FiltersSlice";
+import todoReducer from "../Todo/todoSlice";
 
 // const rootReducer = (state = {}, action) => {
 //   return {
@@ -12,7 +12,6 @@ import todoReducer from "../Todo/TodoSlice";
 const rootReducer = combineReducers({
   filters: filtersReducer,
   todoList: todoReducer,
-  
 });
 
 export default rootReducer;

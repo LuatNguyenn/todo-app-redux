@@ -1,31 +1,52 @@
-const initState = {
-  search: "",
-  status: "All",
-  priorities: [],
-};
-const filtersReducer = (state = initState, action) => {
-  switch (action.type) {
-    case "filter/searchFilterChange":
-      return {
-        ...state,
-        search: action.payload,
-      };
+import { createSlice } from "@reduxjs/toolkit";
+export default createSlice({
+  name: "filters",
+  initialState: {
+    search: "",
+    status: "All",
+    priorities: [],
+  },
+  reducers: {
+    searchFilterChange: (state, action) => {
+      state.search = action.payload;
+    },
+    statusFilterChange: (state, action) => {
+      state.status = action.payload;
+    },
+    priorityFilterChange: (state, action) => {
+      state.priorities = action.payload;
+    },
+  },
+});
 
-    case "filter/statusFilterChange":
-      return {
-        ...state,
-        status: action.payload,
-      };
+// const initState = {
+//   search: "",
+//   status: "All",
+//   priorities: [],
+// };
+// const filtersReducer = (state = initState, action) => {
+//   switch (action.type) {
+//     case "filter/searchFilterChange":
+//       return {
+//         ...state,
+//         search: action.payload,
+//       };
 
-    case "filter/priorityFilterChange":
-      return {
-        ...state,
-        priorities: action.payload,
-      };
+//     case "filter/statusFilterChange":
+//       return {
+//         ...state,
+//         status: action.payload,
+//       };
 
-    default:
-      return state;
-  }
-};
+//     case "filter/priorityFilterChange":
+//       return {
+//         ...state,
+//         priorities: action.payload,
+//       };
 
-export default filtersReducer;
+//     default:
+//       return state;
+//   }
+// };
+
+// export default filtersReducer;
