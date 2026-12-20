@@ -1,28 +1,20 @@
 import { Row, Tag, Checkbox } from "antd";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-
+import { toggleTodoStatus } from "../redux/actions";
 const priorityColorMapping = {
   High: "red",
   Medium: "blue",
   Low: "gray",
 };
 
-export default function Todo({ name, priority, completed }) {
+export default function Todo({ name, priority, completed, id }) {
   const [checked, setChecked] = useState(completed);
-  const [todoCompleted, setTodoCompleted] = useState(completed);
   const dispatch = useDispatch();
 
   const toggleCheckbox = () => {
     setChecked(!checked);
-    setTodoCompleted(!todoCompleted);
-    dispatch({
-      type: "todoList/updateTodo",
-      payload: {
-        name,
-        completed: todoCompleted,
-      },
-    });
+    dispatch(toggleTodoStatus(id));
   };
 
   return (

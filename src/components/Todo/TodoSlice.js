@@ -23,11 +23,13 @@ const todoReducer = (state = initState, action) => {
     case "todoList/addTodo":
       return [...state, action.payload];
 
-    case "todoList/updateTodo":
-      return state.map((todo) =>
-        todo.name === action.payload.name
-          ? { ...todo, completed: action.payload.completed }
-          : todo,
+    case "todoList/toggleTodoStatus":
+      return state.map((todo) => {
+          console.log("🚀 ~ todoReducer ~ todo:", todo)
+          return todo.id === action.id
+            ? { ...todo, completed: !todo.completed }
+            : todo;
+      },
       );
     default:
       return state;

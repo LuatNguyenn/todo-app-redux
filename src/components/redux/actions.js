@@ -5,10 +5,10 @@ export const addTodo = (data) => {
   };
 };
 
-export const updateTodo = (data) => {
+export const toggleTodoStatus = (dataID) => {
   return {
-    type: "todoList/updateTodo",
-    payload: data,
+    type: "todoList/toggleTodoStatus",
+    id: dataID,
   };
 };
 
